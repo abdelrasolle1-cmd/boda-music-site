@@ -3,139 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BODA MUSIC | Premium</title>
+<title>BODA MUSIC | PREMIUM</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
-:root{
+:root {
   --gold:#e9bd62;
-  --bg:#090909;
+  --bg:#080808;
   --panel:#151515;
+  --text:#fff;
   --muted:#999;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:white;
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:'Cairo',sans-serif;
 }
-header{
-  padding:20px 6%;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid #292929;
-  background:#0d0d0d;
-  position:sticky;top:0;z-index:5;
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 6%;
+  background:#101010;
+  border-bottom:1px solid #302719;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--gold)}
-.tag{color:var(--gold);font-size:12px}
-.hero{
-  padding:55px 6% 35px;
-  background:radial-gradient(ellipse at top,#302313 0%,#111 45%,#090909 85%);
+
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.header-label {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.hero {
   text-align:center;
+  padding:65px 15px 45px;
+  background:
+    radial-gradient(ellipse at top,#3b2b16 0%,#17120b 35%,#080808 80%);
 }
-.hero h1{font-size:clamp(32px,7vw,65px);margin:0;font-weight:900}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#aaa;margin:10px 0 25px}
-.search{
-  max-width:550px;margin:auto;display:flex;
-  background:#1c1c1c;border:1px solid #4a3a20;
-  border-radius:50px;padding:5px;
+
+.hero h1 {
+  font-size:clamp(35px,7vw,68px);
+  margin:0;
+  font-weight:900;
 }
-.search input{
-  flex:1;min-width:0;background:none;border:0;outline:0;
-  color:white;padding:12px 18px;font:inherit;
+
+.hero h1 span {
+  color:var(--gold);
 }
-.search button{
-  border:0;border-radius:40px;padding:10px 20px;
-  background:var(--gold);font-weight:900;cursor:pointer;
+
+.hero p {
+  color:#aaa;
+  margin:10px 0 25px;
 }
-main{padding:30px 6% 140px;max-width:1200px;margin:auto}
-.section-title{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:18px;
+
+.search {
+  max-width:550px;
+  margin:auto;
+  display:flex;
+  background:#171717;
+  border:1px solid #725629;
+  border-radius:50px;
+  padding:5px;
 }
-.section-title h2{font-size:22px;margin:0}
-.section-title span{color:var(--gold);font-size:13px}
-.categories{
-  display:flex;gap:10px;overflow:auto;padding:5px 0 20px;
+
+.search input {
+  flex:1;
+  min-width:0;
+  background:none;
+  border:0;
+  outline:0;
+  color:white;
+  padding:12px 18px;
+  font-family:inherit;
 }
-.cat{
-  white-space:nowrap;border:1px solid #333;
-  background:#151515;color:#ccc;border-radius:30px;
-  padding:9px 19px;font:inherit;cursor:pointer;
+
+.search button {
+  border:0;
+  border-radius:40px;
+  padding:10px 22px;
+  background:var(--gold);
+  font-weight:900;
+  cursor:pointer;
+  font-family:inherit;
 }
-.cat.active,.cat:hover{
-  color:#111;background:var(--gold);border-color:var(--gold);
+
+main {
+  max-width:1200px;
+  margin:auto;
+  padding:35px 6% 180px;
 }
-.songs{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.section-head h2 {
+  font-size:22px;
+  margin:0;
+}
+
+.section-head span {
+  color:var(--gold);
+  font-size:13px;
+}
+
+.categories {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:5px 0 22px;
+}
+
+.cat {
+  white-space:nowrap;
+  background:#171717;
+  border:1px solid #333;
+  color:#ccc;
+  border-radius:30px;
+  padding:9px 19px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.cat.active,
+.cat:hover {
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+}
+
+.songs {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:17px;
 }
-.song{
-  background:linear-gradient(145deg,#1b1b1b,#101010);
-  border:1px solid #292929;border-radius:18px;
-  padding:13px;transition:.2s;
+
+.song {
+  background:linear-gradient(145deg,#1d1d1d,#101010);
+  border:1px solid #292929;
+  border-radius:18px;
+  padding:13px;
+  transition:.25s;
 }
-.song:hover{transform:translateY(-4px);border-color:#a57b35}
-.cover{
-  height:155px;border-radius:12px;
-  background:linear-gradient(135deg,#3b2b12,#111);
-  display:flex;align-items:center;justify-content:center;
-  font-size:48px;color:var(--gold);overflow:hidden;
+
+.song:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
 }
-.cover img{width:100%;height:100%;object-fit:cover}
-.song-info{padding:12px 3px 5px}
-.song-info h3{margin:0 0 4px;font-size:16px}
-.song-info p{margin:0;color:var(--muted);font-size:12px}
-.song-actions{display:flex;gap:8px;margin-top:12px}
-.play{
-  flex:1;background:var(--gold);border:0;border-radius:10px;
-  padding:10px;font:inherit;font-weight:900;cursor:pointer;
+
+.cover {
+  height:155px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#493517,#17120b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:55px;
+  color:var(--gold);
+  overflow:hidden;
 }
-.fav{
-  width:43px;border:1px solid #444;border-radius:10px;
-  color:white;background:#222;font-size:19px;cursor:pointer;
+
+.cover img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
-.fav.active{color:#ff6177;border-color:#ff6177}
-.empty{
-  grid-column:1/-1;text-align:center;color:#999;padding:40px;
-  border:1px dashed #444;border-radius:15px;
+
+.song-info {
+  padding:12px 3px 5px;
 }
-.player{
-  position:fixed;bottom:0;left:0;right:0;z-index:10;
-  background:rgba(17,17,17,.97);border-top:1px solid #5d4826;
-  padding:12px 5%;display:flex;align-items:center;gap:15px;
+
+.song-info h3 {
+  margin:0 0 4px;
+  font-size:16px;
 }
-.now{flex:1;min-width:0}
-.now strong{display:block;color:var(--gold);font-size:14px}
-.now small{color:#aaa}
-audio{max-width:420px;width:45%}
-footer{text-align:center;color:#777;padding:20px;font-size:12px}
-@media(max-width:600px){
-  header{padding:15px 5%}
-  .logo{font-size:22px}
-  .hero{padding:45px 5% 30px}
-  main{padding:25px 5% 150px}
-  .songs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .cover{height:125px}
-  .song{padding:9px}
-  .song-info h3{font-size:14px}
-  .player{gap:8px;flex-wrap:wrap}
-  .now{flex-basis:35%}
-  audio{width:100%;max-width:none}
+
+.song-info p {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.song-actions {
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.play-song {
+  flex:1;
+  background:var(--gold);
+  color:#111;
+  border:0;
+  border-radius:10px;
+  padding:10px;
+  font-family:inherit;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.fav {
+  width:43px;
+  border:1px solid #444;
+  border-radius:10px;
+  color:white;
+  background:#222;
+  font-size:19px;
+  cursor:pointer;
+}
+
+.fav.active {
+  color:#ff6177;
+  border-color:#ff6177;
+}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  color:#999;
+  padding:40px;
+  border:1px dashed #444;
+  border-radius:15px;
+}
+
+/* CUSTOM MUSIC PLAYER */
+
+.player {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:linear-gradient(110deg,#151515,#080808);
+  border-top:1px solid #765a2b;
+  padding:12px 5%;
+  box-shadow:0 -8px 30px #0009;
+}
+
+.player-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.player-info {
+  flex:1;
+  min-width:0;
+}
+
+.player-info strong {
+  display:block;
+  color:var(--gold);
+  font-size:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.player-info small {
+  color:#999;
+  font-size:11px;
+}
+
+.player-controls {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.control-btn {
+  border:0;
+  background:transparent;
+  color:var(--gold);
+  font-size:21px;
+  cursor:pointer;
+}
+
+.main-play {
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:var(--gold);
+  color:#111;
+  font-size:19px;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.progress-area {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:35%;
+}
+
+.time {
+  color:#aaa;
+  font-size:10px;
+  direction:ltr;
+  min-width:34px;
+}
+
+input[type="range"] {
+  appearance:none;
+  -webkit-appearance:none;
+  height:5px;
+  border-radius:10px;
+  background:#454545;
+  outline:none;
+  cursor:pointer;
+}
+
+#progress {
+  flex:1;
+  direction:ltr;
+  background:linear-gradient(to right,var(--gold) 0%,#454545 0%);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance:none;
+  -webkit-appearance:none;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width:12px;
+  height:12px;
+  border:0;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+footer {
+  text-align:center;
+  color:#666;
+  padding:20px;
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  header {
+    padding:14px 5%;
+  }
+
+  .logo {
+    font-size:22px;
+  }
+
+  .hero {
+    padding:45px 15px 30px;
+  }
+
+  main {
+    padding:25px 5% 190px;
+  }
+
+  .songs {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .song {
+    padding:9px;
+  }
+
+  .cover {
+    height:125px;
+  }
+
+  .song-info h3 {
+    font-size:14px;
+  }
+
+  .player-inner {
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .player-info {
+    flex-basis:35%;
+  }
+
+  .player-controls {
+    flex:1;
+    justify-content:flex-end;
+  }
+
+  .progress-area {
+    width:100%;
+    flex-basis:100%;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">BODA <span>MUSIC</span></div>
-  <div class="tag">PREMIUM MUSIC</div>
+  <div class="header-label">PREMIUM MUSIC</div>
 </header>
 
 <section class="hero">
   <h1>عالمك <span>الموسيقي</span></h1>
-  <p>استمتع بأجمل الأغاني في مكان واحد</p>
+  <p>كل اللي بتحبه من الموسيقى في مكان واحد</p>
+
   <div class="search">
     <input id="search" type="search" placeholder="ابحث عن أغنيتك...">
     <button onclick="renderSongs()">بحث</button>
@@ -143,9 +445,10 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </section>
 
 <main>
-  <div class="section-title">
+
+  <div class="section-head">
     <h2>اكتشف الموسيقى</h2>
-    <span id="count">0 أغنية</span>
+    <span id="count">4 أغاني</span>
   </div>
 
   <div class="categories">
@@ -158,118 +461,313 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
   </div>
 
   <div class="songs" id="songs"></div>
+
 </main>
 
+<footer>
+  © 2026 BODA MUSIC — ALL RIGHTS RESERVED
+</footer>
+
+<!-- Audio element hidden: custom player is used instead -->
+<audio id="audio" preload="metadata"></audio>
+
 <div class="player">
-  <div class="now">
-    <strong id="nowTitle">BODA MUSIC</strong>
-    <small id="nowArtist">اختر أغنية للاستماع</small>
+  <div class="player-inner">
+
+    <div class="player-info">
+      <strong id="nowTitle">BODA MUSIC</strong>
+      <small id="nowArtist">اختار أغنية واستمتع 🎵</small>
+    </div>
+
+    <div class="player-controls">
+      <button class="control-btn" onclick="previousSong()">⏮</button>
+      <button class="main-play" id="playPause" onclick="togglePlay()">▶</button>
+      <button class="control-btn" onclick="nextSong()">⏭</button>
+    </div>
+
+    <div class="progress-area">
+      <span class="time" id="currentTime">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0">
+      <span class="time" id="duration">0:00</span>
+    </div>
+
   </div>
-  <audio id="audio" controls></audio>
 </div>
 
-<footer>© 2026 BODA MUSIC — ALL RIGHTS RESERVED</footer>
-
 <script>
-/*
-  لإضافة أغنية:
-  1- ارفع ملف MP3 داخل static/music/
-  2- ارفع صورة الغلاف داخل static/covers/
-  3- أضف بيانات الأغنية هنا.
-*/
 
 const songs = [
-  // مثال:
-  // {
-  //   title:"اسم الأغنية",
-  //   artist:"اسم المطرب",
-  //   category:"arabic",
-  //   file:"static/music/song1.mp3",
-  //   cover:"static/covers/cover1.jpg"
-  // }
+  {
+    title:"Song 1",
+    artist:"BODA MUSIC",
+    category:"arabic",
+    file:"static/music/song1.mp3",
+    cover:""
+  },
+  {
+    title:"Song 2",
+    artist:"BODA MUSIC",
+    category:"arabic",
+    file:"static/music/song2.mp3",
+    cover:""
+  },
+  {
+    title:"Song 3",
+    artist:"BODA MUSIC",
+    category:"arabic",
+    file:"static/music/song3.mp3",
+    cover:""
+  },
+  {
+    title:"Song 4",
+    artist:"BODA MUSIC",
+    category:"arabic",
+    file:"static/music/song4.mp3",
+    cover:""
+  }
 ];
 
 let currentCategory = "all";
-let favorites = JSON.parse(localStorage.getItem("boda-favorites") || "[]");
+let currentIndex = -1;
 
-const list = document.getElementById("songs");
+let favorites = JSON.parse(
+  localStorage.getItem("boda-favorites") || "[]"
+);
+
 const audio = document.getElementById("audio");
+const progress = document.getElementById("progress");
+const playPause = document.getElementById("playPause");
 
-function renderSongs(){
-  const query = document.getElementById("search").value.trim().toLowerCase();
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
 
-  let filtered = songs.filter(song => {
-    const matches = (song.title+" "+song.artist).toLowerCase().includes(query);
-    const category = currentCategory === "all" ||
-      (currentCategory === "favorites" && favorites.includes(song.file)) ||
-      song.category === currentCategory;
-    return matches && category;
-  });
+function renderSongs() {
 
-  document.getElementById("count").textContent = filtered.length+" أغنية";
+  const query = document.getElementById("search")
+    .value.trim().toLowerCase();
 
-  if(!filtered.length){
-    list.innerHTML = '<div class="empty">لا توجد أغاني حالياً 🎵<br>أضف أغانيك في قائمة songs داخل الكود.</div>';
+  const filtered = songs
+    .map((song,index) => ({...song,index}))
+    .filter(song => {
+
+      const matches = (
+        song.title + " " + song.artist
+      ).toLowerCase().includes(query);
+
+      const category =
+        currentCategory === "all" ||
+        (currentCategory === "favorites" &&
+        favorites.includes(song.file)) ||
+        song.category === currentCategory;
+
+      return matches && category;
+    });
+
+  document.getElementById("count").textContent =
+    filtered.length + " أغنية";
+
+  const list = document.getElementById("songs");
+
+  if (!filtered.length) {
+    list.innerHTML =
+      '<div class="empty">لا توجد أغاني هنا حاليًا 🎵</div>';
     return;
   }
 
   list.innerHTML = filtered.map(song => `
     <article class="song">
+
       <div class="cover">
-        ${song.cover ? `<img src="${escapeHTML(song.cover)}" alt="">` : "♫"}
+        ${song.cover
+          ? `<img src="${escapeHTML(song.cover)}" alt="">`
+          : "♫"}
       </div>
+
       <div class="song-info">
         <h3>${escapeHTML(song.title)}</h3>
         <p>${escapeHTML(song.artist)}</p>
+
         <div class="song-actions">
-          <button class="play" onclick="playSong('${encodeURIComponent(song.file)}')">▶ تشغيل</button>
-          <button class="fav ${favorites.includes(song.file) ? "active" : ""}"
-            onclick="toggleFavorite('${encodeURIComponent(song.file)}')">♥</button>
+          <button class="play-song"
+            onclick="playSong(${song.index})">
+            ▶ تشغيل
+          </button>
+
+          <button class="fav ${
+            favorites.includes(song.file) ? "active" : ""
+          }"
+            onclick="toggleFavorite(${song.index})">
+            ♥
+          </button>
         </div>
       </div>
+
     </article>
   `).join("");
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
-}
+function playSong(index) {
 
-function playSong(encodedFile){
-  const file = decodeURIComponent(encodedFile);
-  const song = songs.find(item => item.file === file);
-  if(!song) return;
+  if (index < 0 || index >= songs.length) return;
+
+  currentIndex = index;
+
+  const song = songs[index];
 
   audio.src = song.file;
-  audio.play();
-  document.getElementById("nowTitle").textContent = song.title;
-  document.getElementById("nowArtist").textContent = song.artist;
+
+  document.getElementById("nowTitle").textContent =
+    song.title;
+
+  document.getElementById("nowArtist").textContent =
+    song.artist;
+
+  audio.play().then(() => {
+    playPause.textContent = "Ⅱ";
+  }).catch(() => {
+    playPause.textContent = "▶";
+    alert("تعذر تشغيل الأغنية. تأكد من رفع ملف MP3 بالاسم الصحيح.");
+  });
 }
 
-function toggleFavorite(encodedFile){
-  const file = decodeURIComponent(encodedFile);
+function togglePlay() {
+
+  if (currentIndex === -1) {
+    playSong(0);
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      playPause.textContent = "Ⅱ";
+    }).catch(() => {
+      playPause.textContent = "▶";
+    });
+  } else {
+    audio.pause();
+    playPause.textContent = "▶";
+  }
+}
+
+function nextSong() {
+
+  if (!songs.length) return;
+
+  const next = currentIndex < songs.length - 1
+    ? currentIndex + 1 : 0;
+
+  playSong(next);
+}
+
+function previousSong() {
+
+  if (!songs.length) return;
+
+  const previous = currentIndex > 0
+    ? currentIndex - 1 : songs.length - 1;
+
+  playSong(previous);
+}
+
+function toggleFavorite(index) {
+
+  const file = songs[index].file;
+
   favorites = favorites.includes(file)
     ? favorites.filter(item => item !== file)
-    : [...favorites, file];
+    : [...favorites,file];
 
-  localStorage.setItem("boda-favorites", JSON.stringify(favorites));
+  localStorage.setItem(
+    "boda-favorites",
+    JSON.stringify(favorites)
+  );
+
   renderSongs();
 }
 
-document.querySelectorAll(".cat").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".cat").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    currentCategory = button.dataset.cat;
-    renderSongs();
-  });
+function formatTime(seconds) {
+
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return minutes + ":" + String(secs).padStart(2,"0");
+}
+
+audio.addEventListener("timeupdate", () => {
+
+  if (!audio.duration) return;
+
+  const percent =
+    (audio.currentTime / audio.duration) * 100;
+
+  progress.value = percent;
+
+  progress.style.background =
+    `linear-gradient(to right,var(--gold) ${percent}%,#454545 ${percent}%)`;
+
+  document.getElementById("currentTime").textContent =
+    formatTime(audio.currentTime);
+
 });
 
-document.getElementById("search").addEventListener("input", renderSongs);
+audio.addEventListener("loadedmetadata", () => {
+
+  document.getElementById("duration").textContent =
+    formatTime(audio.duration);
+
+});
+
+progress.addEventListener("input", () => {
+
+  if (!audio.duration) return;
+
+  audio.currentTime =
+    (progress.value / 100) * audio.duration;
+
+});
+
+audio.addEventListener("ended", nextSong);
+
+audio.addEventListener("pause", () => {
+  playPause.textContent = "▶";
+});
+
+audio.addEventListener("play", () => {
+  playPause.textContent = "Ⅱ";
+});
+
+document.querySelectorAll(".cat").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".cat").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    currentCategory = button.dataset.cat;
+
+    renderSongs();
+
+  });
+
+});
+
+document.getElementById("search")
+  .addEventListener("input",renderSongs);
 
 renderSongs();
+
 </script>
 </body>
 </html>
