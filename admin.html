@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BODA MUSIC | ADMIN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:'Cairo',sans-serif;
+}
+:root{--gold:#f5c542;--card:#141414}
+header{
+ padding:20px;text-align:center;
+ border-bottom:1px solid #9a741e;
+ background:#101010;
+}
+.logo{font-size:30px;font-weight:900;color:var(--gold)}
+.logo span{color:white}
+header p{color:#aaa;margin:0}
+.container{max-width:1000px;margin:auto;padding:25px 15px}
+.login{
+ max-width:420px;margin:50px auto;
+ padding:30px;background:var(--card);
+ border:1px solid #8c681b;border-radius:18px;
+ text-align:center;
+}
+h2{color:var(--gold);margin-top:0}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ background:#080808;border:1px solid #5c471b;
+ color:white;border-radius:9px;font-family:inherit;
+}
+button{
+ padding:12px 20px;border:0;border-radius:9px;
+ background:linear-gradient(135deg,#ffe18a,#d69b18);
+ color:#111;font-weight:900;cursor:pointer;
+ font-family:inherit;
+}
+.login button{width:100%;margin-top:12px}
+.dashboard{display:none}
+.panel{
+ background:var(--card);padding:22px;
+ border:1px solid #74571b;border-radius:15px;
+ margin-bottom:20px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-bottom:20px;
+}
+.stat{
+ background:#171717;border:1px solid #74571b;
+ border-radius:12px;padding:18px;text-align:center;
+}
+.stat strong{display:block;color:var(--gold);font-size:25px}
+.song{
+ display:flex;align-items:center;gap:12px;
+ padding:12px 0;border-bottom:1px solid #292929;
+}
+.song img{
+ width:55px;height:55px;object-fit:cover;
+ border-radius:8px;
+}
+.song-info{flex:1;min-width:0}
+.song-info strong{display:block}
+.song-info small{color:#aaa}
+.delete{
+ background:#7c2020;color:white;
+ padding:8px 12px;
+}
+.logout{
+ background:#333;color:white;
+ float:left;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.message{color:#f5c542;font-size:13px}
+@media(max-width:500px){
+ .stats{grid-template-columns:1fr}
+ .song{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">BODA <span>MUSIC</span></div>
+ <p>ADMIN CONTROL PANEL</p>
+</header>
+
+<div class="container">
+
+<section class="login" id="login">
+ <h2>تسجيل دخول الأدمن</h2>
+ <p style="color:#aaa">أهلاً بك في لوحة تحكم BODA MUSIC</p>
+ <input id="email" type="email" placeholder="البريد الإلكتروني">
+ <input id="password" type="password" placeholder="كلمة المرور">
+ <button onclick="login()">دخول لوحة التحكم</button>
+ <p class="message" id="loginMessage"></p>
+</section>
+
+<section class="dashboard" id="dashboard">
+ <div class="actions" style="justify-content:space-between;margin-bottom:20px">
+  <h2>لوحة التحكم</h2>
+  <button class="logout" onclick="logout()">تسجيل الخروج</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">إجمالي الأغاني<strong id="total">4</strong></div>
+  <div class="stat">الأغاني المعروضة<strong>4</strong></div>
+  <div class="stat">حالة الموقع<strong>نشط</strong></div>
+ </div>
+
+ <div class="panel">
+  <h2>إضافة أغنية</h2>
+  <input id="songName" placeholder="اسم الأغنية">
+  <input id="songArtist" placeholder="اسم الفنان">
+  <input id="songFile" placeholder="مسار ملف MP3 مثال: static/music/song5.mp3">
+  <input id="songCover" placeholder="مسار الغلاف مثال: static/covers/cover5.jpg">
+  <button onclick="addSong()">إضافة الأغنية للقائمة</button>
+  <p class="message" id="addMessage"></p>
+ </div>
+
+ <div class="panel">
+  <h2>قائمة الأغاني</h2>
+  <div id="songList"></div>
+ </div>
+
+ <div class="panel">
+  <h2>معلومات الموقع</h2>
+  <p>اسم الموقع: BODA MUSIC</p>
+  <p>الاستضافة: GitHub Pages</p>
+  <p>الإصدار: Premium</p>
+ </div>
+</section>
+</div>
+
+<script>
+const originalSongs=[
+ {title:"Song 1",artist:"BODA MUSIC",file:"static/music/song1.mp3",cover:"static/covers/cover1.jpg"},
+ {title:"Song 2",artist:"BODA MUSIC",file:"static/music/song2.mp3",cover:"static/covers/cover2.jpg"},
+ {title:"Song 3",artist:"BODA MUSIC",file:"static/music/song3.mp3",cover:"static/covers/cover3.jpg"},
+ {title:"Song 4",artist:"BODA MUSIC",file:"static/music/song4.mp3",cover:"static/covers/cover4.jpg"}
+];
+
+let songs=originalSongs.map(s=>({...s}));
+
+// واجهة تجريبية فقط وليست نظام دخول آمن
+const ADMIN_EMAIL="admin@example.com";
+const ADMIN_PASSWORD="CHANGE_THIS_PASSWORD";
+
+function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(email===ADMIN_EMAIL && password===ADMIN_PASSWORD){
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  renderSongs();
+ }else{
+  document.getElementById("loginMessage").textContent=
+   "بيانات الدخول غير صحيحة";
+ }
+}
+
+function logout(){
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("password").value="";
+}
+
+function renderSongs(){
+ const list=document.getElementById("songList");
+ list.innerHTML="";
+ document.getElementById("total").textContent=songs.length;
+
+ songs.forEach((song,index)=>{
+  const row=document.createElement("div");
+  row.className="song";
+
+  const img=document.createElement("img");
+  img.src=song.cover;
+  img.alt=song.title;
+
+  const info=document.createElement("div");
+  info.className="song-info";
+
+  const name=document.createElement("strong");
+  name.textContent=song.title;
+
+  const artist=document.createElement("small");
+  artist.textContent=song.artist;
+
+  info.append(name,artist);
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="حذف";
+  del.onclick=()=>deleteSong(index);
+
+  row.append(img,info,del);
+  list.appendChild(row);
+ });
+}
+
+function addSong(){
+ const title=document.getElementById("songName").value.trim();
+ const artist=document.getElementById("songArtist").value.trim();
+ const file=document.getElementById("songFile").value.trim();
+ const cover=document.getElementById("songCover").value.trim();
+
+ if(!title || !artist || !file || !cover){
+  document.getElementById("addMessage").textContent=
+   "اكتب كل البيانات أولاً";
+  return;
+ }
+
+ songs.push({title,artist,file,cover});
+ renderSongs();
+
+ document.getElementById("songName").value="";
+ document.getElementById("songArtist").value="";
+ document.getElementById("songFile").value="";
+ document.getElementById("songCover").value="";
+ document.getElementById("addMessage").textContent=
+  "تمت الإضافة للعرض التجريبي فقط";
+}
+
+function deleteSong(index){
+ if(confirm("هل تريد حذف الأغنية من العرض التجريبي؟")){
+  songs.splice(index,1);
+  renderSongs();
+ }
+}
+</script>
+</body>
+  </html>
+  
