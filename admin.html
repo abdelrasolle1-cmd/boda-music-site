@@ -4,178 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BODA MUSIC | Admin</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 :root {
-  --gold: #e9bd62;
-  --bg: #080808;
-  --card: #151515;
-  --text: #fff;
-  --muted: #aaa;
+  --gold:#e9bd62;
+  --bg:#080808;
+  --card:#151515;
+  --muted:#aaa;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;background:var(--bg);
+  color:white;font-family:Cairo,sans-serif
 }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Cairo, sans-serif;
-  padding: 20px;
+.container{max-width:900px;margin:auto}
+header{text-align:center;margin:20px 0 35px}
+.logo{font-size:34px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.subtitle{color:var(--muted);font-size:13px}
+.card{
+  background:var(--card);border:1px solid #292929;
+  border-radius:18px;padding:22px;margin-bottom:20px
 }
-
-.container {
-  max-width: 850px;
-  margin: auto;
+h2{color:var(--gold);margin-top:0;font-size:20px}
+input,select{
+  width:100%;padding:14px;border:1px solid #333;
+  border-radius:10px;background:#090909;color:white;
+  margin:8px 0 15px;font-family:inherit;outline:none
 }
-
-header {
-  text-align: center;
-  margin: 20px 0 35px;
+input:focus,select:focus{border-color:var(--gold)}
+label{font-size:13px;color:#ddd}
+button{
+  border:0;padding:12px 18px;border-radius:10px;
+  background:var(--gold);color:#111;font-weight:900;
+  font-family:inherit;cursor:pointer;margin-top:8px
 }
-
-.logo {
-  font-size: 34px;
-  font-weight: 900;
-  color: var(--gold);
-  letter-spacing: 2px;
+button:disabled{opacity:.5;cursor:not-allowed}
+button:hover{opacity:.88}
+.logout{background:#333;color:white;width:100%}
+.hidden{display:none!important}
+.status{
+  color:var(--gold);text-align:center;font-size:13px;
+  margin-top:12px;overflow-wrap:anywhere
 }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 13px;
+.stats{color:var(--muted);margin-bottom:15px}
+.song,.artist{
+  display:flex;align-items:center;gap:13px;
+  background:#090909;border:1px solid #292929;
+  border-radius:12px;padding:12px;margin-top:12px
 }
-
-.card {
-  background: var(--card);
-  border: 1px solid #292929;
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 20px;
+.song img,.artist img{
+  width:65px;height:65px;border-radius:9px;object-fit:cover;
+  background:#222
 }
-
-h2 {
-  color: var(--gold);
-  margin-top: 0;
-  font-size: 20px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #333;
-  border-radius: 10px;
-  background: #090909;
-  color: white;
-  margin: 8px 0 15px;
-  font-family: inherit;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--gold);
-}
-
-label {
-  font-size: 13px;
-  color: #ddd;
-}
-
-button {
-  border: none;
-  padding: 13px 20px;
-  border-radius: 10px;
-  background: var(--gold);
-  color: #111;
-  font-weight: 900;
-  font-family: inherit;
-  cursor: pointer;
-  width: 100%;
-  margin-top: 8px;
-}
-
-button:hover {
-  opacity: .88;
-}
-
-.logout {
-  background: #333;
-  color: white;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.song {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  background: #090909;
-  border: 1px solid #292929;
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 12px;
-}
-
-.song img {
-  width: 65px;
-  height: 65px;
-  border-radius: 9px;
-  object-fit: cover;
-}
-
-.song-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.song-info strong {
-  display: block;
-  color: var(--gold);
-}
-
-.song-info small {
-  color: var(--muted);
-}
-
-.delete {
-  width: auto;
-  background: #a52b2b;
-  color: white;
-  padding: 9px 12px;
-}
-
-.status {
-  color: var(--gold);
-  text-align: center;
-  font-size: 13px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
-}
-
-.stats {
-  color: var(--muted);
-  margin-bottom: 15px;
-}
-
-@media(max-width:500px) {
-  body { padding: 12px; }
-  .card { padding: 16px; }
-  .song { flex-wrap: wrap; }
-  .delete { width: 100%; }
+.song-info{flex:1;min-width:0}
+.song-info strong{display:block;color:var(--gold)}
+.song-info small{color:var(--muted)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{width:auto;margin:0;padding:9px 12px}
+.delete{background:#a52b2b;color:white}
+.edit{background:#333;color:white}
+.cancel{background:#444;color:white;width:100%}
+@media(max-width:550px){
+  body{padding:12px}
+  .card{padding:16px}
+  .song,.artist{flex-wrap:wrap}
+  .actions{width:100%}
+  .actions button{flex:1}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
@@ -183,38 +85,60 @@ button:hover {
   <div class="subtitle">PREMIUM ADMIN DASHBOARD</div>
 </header>
 
-<!-- LOGIN -->
 <section id="loginSection" class="card">
   <h2>تسجيل دخول الإدارة</h2>
-
   <label>البريد الإلكتروني</label>
   <input id="email" type="email" placeholder="Email">
-
   <label>كلمة المرور</label>
   <input id="password" type="password" placeholder="Password">
-
-  <button id="loginBtn" onclick="login()">دخول لوحة التحكم</button>
-
+  <button id="loginBtn" onclick="login()" style="width:100%">دخول لوحة التحكم</button>
   <div id="loginStatus" class="status"></div>
 </section>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 
   <div class="card">
     <h2>لوحة التحكم</h2>
-    <p class="stats">إدارة أغاني BODA MUSIC</p>
+    <p class="stats">إدارة أغاني وفناني BODA MUSIC</p>
     <button class="logout" onclick="logout()">تسجيل الخروج</button>
   </div>
 
+  <!-- إدارة الفنانين -->
+  <div class="card">
+    <h2>إضافة فنان جديد</h2>
+
+    <label>اسم الفنان</label>
+    <input id="artistName" type="text" placeholder="اكتب اسم الفنان">
+
+    <label>صورة الفنان</label>
+    <input id="artistImage" type="file" accept="image/*">
+
+    <button id="saveArtistBtn" onclick="saveArtist()" style="width:100%">
+      إضافة الفنان
+    </button>
+    <button id="cancelArtistBtn" class="cancel hidden" onclick="cancelArtistEdit()">
+      إلغاء التعديل
+    </button>
+
+    <div id="artistStatus" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>الفنانون الموجودون</h2>
+    <div id="artistsList">جاري تحميل الفنانين...</div>
+  </div>
+
+  <!-- إضافة أغنية -->
   <div class="card">
     <h2>إضافة أغنية جديدة</h2>
 
     <label>اسم الأغنية</label>
     <input id="songTitle" type="text" placeholder="اسم الأغنية">
 
-    <label>اسم الفنان</label>
-    <input id="songArtist" type="text" placeholder="اسم الفنان">
+    <label>اختار الفنان</label>
+    <select id="songArtistSelect">
+      <option value="">BODA MUSIC - بدون فنان محدد</option>
+    </select>
 
     <label>ملف الأغنية MP3</label>
     <input id="audioFile" type="file" accept="audio/mpeg,audio/mp3,.mp3">
@@ -222,8 +146,9 @@ button:hover {
     <label>صورة الغلاف</label>
     <input id="coverFile" type="file" accept="image/*">
 
-    <button id="addBtn" onclick="addSong()">رفع وإضافة الأغنية</button>
-
+    <button id="addBtn" onclick="addSong()" style="width:100%">
+      رفع وإضافة الأغنية
+    </button>
     <div id="addStatus" class="status"></div>
   </div>
 
@@ -233,29 +158,29 @@ button:hover {
   </div>
 
 </section>
-
 </div>
 
 <script>
-// إعدادات Supabase
 const SUPABASE_URL = "https://mkixnbfocfvfhoofidnc.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_mNvykqjXcALCE7JZrWOeDw_aq4OTSqD";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// تسجيل الدخول
-async function login() {
+let artistsCache = [];
+let editingArtistId = null;
+
+function showLogin(){
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginSection").classList.remove("hidden");
+}
+
+async function login(){
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-
   const status = document.getElementById("loginStatus");
   const btn = document.getElementById("loginBtn");
 
-  if (!email || !password) {
+  if(!email || !password){
     status.textContent = "اكتب البريد الإلكتروني وكلمة المرور";
     return;
   }
@@ -263,14 +188,10 @@ async function login() {
   btn.disabled = true;
   status.textContent = "جاري تسجيل الدخول...";
 
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
+  const {error} = await db.auth.signInWithPassword({email,password});
   btn.disabled = false;
 
-  if (error) {
+  if(error){
     status.textContent = "خطأ: " + error.message;
     return;
   }
@@ -278,18 +199,17 @@ async function login() {
   await checkAdmin();
 }
 
-// التأكد من صلاحية الإدارة
-async function checkAdmin() {
-  const { data: { user } } = await db.auth.getUser();
+async function checkAdmin(){
+  const {data:{user}} = await db.auth.getUser();
 
-  if (!user) {
+  if(!user){
     showLogin();
     return;
   }
 
-  const { data, error } = await db.rpc("is_admin");
+  const {data,error} = await db.rpc("is_admin");
 
-  if (error || data !== true) {
+  if(error || data !== true){
     await db.auth.signOut();
     showLogin();
     document.getElementById("loginStatus").textContent =
@@ -300,68 +220,251 @@ async function checkAdmin() {
   document.getElementById("loginSection").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
 
-  loadSongs();
+  await loadArtists();
+  await loadSongs();
 }
 
-function showLogin() {
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("loginSection").classList.remove("hidden");
-}
-
-// تسجيل الخروج
-async function logout() {
+async function logout(){
   await db.auth.signOut();
   showLogin();
 }
 
-// رفع ملف إلى Storage
-async function uploadFile(bucket, file) {
+async function uploadFile(bucket,file){
   const extension = file.name.split(".").pop().toLowerCase();
   const fileName = Date.now() + "_" +
     Math.random().toString(36).slice(2) + "." + extension;
 
-  const { error } = await db.storage
-    .from(bucket)
-    .upload(fileName, file, {
-      upsert: false,
-      contentType: file.type
-    });
+  const {error} = await db.storage.from(bucket).upload(fileName,file,{
+    upsert:false,
+    contentType:file.type
+  });
 
-  if (error) throw error;
+  if(error) throw error;
 
-  const { data } = db.storage
-    .from(bucket)
-    .getPublicUrl(fileName);
-
+  const {data} = db.storage.from(bucket).getPublicUrl(fileName);
   return data.publicUrl;
 }
 
-// إضافة أغنية
-async function addSong() {
+/* تحميل الفنانين */
+async function loadArtists(){
+  const list = document.getElementById("artistsList");
+  list.textContent = "جاري تحميل الفنانين...";
+
+  const {data,error} = await db.from("artists")
+    .select("*").order("name");
+
+  if(error){
+    list.textContent = "خطأ في تحميل الفنانين: " + error.message;
+    return;
+  }
+
+  artistsCache = data || [];
+  renderArtists();
+  fillArtistSelect();
+}
+
+function renderArtists(){
+  const list = document.getElementById("artistsList");
+  list.innerHTML = "";
+
+  if(!artistsCache.length){
+    list.textContent = "لم تتم إضافة فنانين حتى الآن";
+    return;
+  }
+
+  artistsCache.forEach(artist=>{
+    const item = document.createElement("div");
+    item.className = "artist";
+
+    const img = document.createElement("img");
+    img.src = artist.image_url || "";
+    img.alt = "صورة الفنان";
+    img.onerror = ()=>{img.style.visibility="hidden"};
+
+    const info = document.createElement("div");
+    info.className = "song-info";
+
+    const name = document.createElement("strong");
+    name.textContent = artist.name;
+
+    info.appendChild(name);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "edit";
+    edit.textContent = "تعديل";
+    edit.onclick = ()=>startArtistEdit(artist);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "حذف";
+    del.onclick = ()=>deleteArtist(artist.id,artist.name);
+
+    actions.append(edit,del);
+    item.append(img,info,actions);
+    list.appendChild(item);
+  });
+}
+
+function fillArtistSelect(){
+  const select = document.getElementById("songArtistSelect");
+  select.innerHTML = "";
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "BODA MUSIC - بدون فنان محدد";
+  select.appendChild(defaultOption);
+
+  artistsCache.forEach(artist=>{
+    const option = document.createElement("option");
+    option.value = artist.id;
+    option.textContent = artist.name;
+    select.appendChild(option);
+  });
+}
+
+/* إضافة أو تعديل فنان */
+function startArtistEdit(artist){
+  editingArtistId = artist.id;
+  document.getElementById("artistName").value = artist.name;
+  document.getElementById("artistImage").value = "";
+  document.getElementById("saveArtistBtn").textContent = "حفظ التعديلات";
+  document.getElementById("cancelArtistBtn").classList.remove("hidden");
+  document.getElementById("artistStatus").textContent =
+    "أنت تعدل بيانات: " + artist.name;
+
+  document.getElementById("artistName").scrollIntoView({behavior:"smooth"});
+}
+
+function cancelArtistEdit(){
+  editingArtistId = null;
+  document.getElementById("artistName").value = "";
+  document.getElementById("artistImage").value = "";
+  document.getElementById("saveArtistBtn").textContent = "إضافة الفنان";
+  document.getElementById("cancelArtistBtn").classList.add("hidden");
+  document.getElementById("artistStatus").textContent = "";
+}
+
+async function saveArtist(){
+  const name = document.getElementById("artistName").value.trim();
+  const image = document.getElementById("artistImage").files[0];
+  const status = document.getElementById("artistStatus");
+  const btn = document.getElementById("saveArtistBtn");
+
+  if(!name){
+    status.textContent = "اكتب اسم الفنان";
+    return;
+  }
+
+  if(image && !image.type.startsWith("image/")){
+    status.textContent = "اختار ملف صورة صحيح";
+    return;
+  }
+
+  if(image && image.size > 8 * 1024 * 1024){
+    status.textContent = "حجم الصورة أكبر من 8 ميجابايت";
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = "جاري حفظ بيانات الفنان...";
+
+  try{
+    let imageUrl = null;
+
+    if(editingArtistId){
+      const oldArtist = artistsCache.find(a=>a.id===editingArtistId);
+      imageUrl = oldArtist ? oldArtist.image_url : null;
+    }
+
+    if(image){
+      status.textContent = "جاري رفع صورة الفنان...";
+      imageUrl = await uploadFile("covers",image);
+    }
+
+    if(editingArtistId){
+      const {error} = await db.from("artists")
+        .update({name,image_url:imageUrl})
+        .eq("id",editingArtistId);
+
+      if(error) throw error;
+
+      // تحديث اسم الفنان في الأغاني المرتبطة به
+      const {error:songError} = await db.from("songs")
+        .update({artist:name})
+        .eq("artist_id",editingArtistId);
+
+      if(songError) throw songError;
+
+      status.textContent = "تم تعديل بيانات الفنان بنجاح";
+    }else{
+      const {error} = await db.from("artists")
+        .insert([{name,image_url:imageUrl}]);
+
+      if(error) throw error;
+
+      status.textContent = "تمت إضافة الفنان بنجاح";
+    }
+
+    cancelArtistEdit();
+    status.textContent = editingArtistId
+      ? "تم حفظ التعديلات"
+      : "تمت إضافة الفنان بنجاح";
+
+    await loadArtists();
+    await loadSongs();
+
+  }catch(error){
+    status.textContent = "حدث خطأ: " + error.message;
+  }
+
+  btn.disabled = false;
+}
+
+/* حذف فنان */
+async function deleteArtist(id,name){
+  if(!confirm("هل تريد حذف الفنان " + name + "؟")) return;
+
+  const {error} = await db.from("artists").delete().eq("id",id);
+
+  if(error){
+    alert("تعذر حذف الفنان: " + error.message);
+    return;
+  }
+
+  alert("تم حذف الفنان");
+  await loadArtists();
+  await loadSongs();
+}
+
+/* إضافة أغنية */
+async function addSong(){
   const title = document.getElementById("songTitle").value.trim();
-  const artist = document.getElementById("songArtist").value.trim();
+  const artistId = document.getElementById("songArtistSelect").value;
   const audio = document.getElementById("audioFile").files[0];
   const cover = document.getElementById("coverFile").files[0];
 
   const status = document.getElementById("addStatus");
   const btn = document.getElementById("addBtn");
 
-  if (!title || !audio) {
+  if(!title || !audio){
     status.textContent = "اكتب اسم الأغنية واختر ملف MP3";
     return;
   }
 
-  if (!audio.name.toLowerCase().endsWith(".mp3")) {
+  if(!audio.name.toLowerCase().endsWith(".mp3")){
     status.textContent = "اختار ملف MP3 فقط";
     return;
   }
 
-  if (audio.size > 50 * 1024 * 1024) {
+  if(audio.size > 50 * 1024 * 1024){
     status.textContent = "حجم الأغنية أكبر من 50 ميجابايت";
     return;
   }
 
-  if (cover && !cover.type.startsWith("image/")) {
+  if(cover && !cover.type.startsWith("image/")){
     status.textContent = "ملف الغلاف لازم يكون صورة";
     return;
   }
@@ -369,74 +472,75 @@ async function addSong() {
   btn.disabled = true;
   status.textContent = "جاري رفع الأغنية...";
 
-  try {
-    const audioUrl = await uploadFile("music-files", audio);
-
+  try{
+    const audioUrl = await uploadFile("music-files",audio);
     let coverUrl = null;
 
-    if (cover) {
+    if(cover){
       status.textContent = "جاري رفع الغلاف...";
-      coverUrl = await uploadFile("covers", cover);
+      coverUrl = await uploadFile("covers",cover);
     }
+
+    const selectedArtist = artistsCache.find(
+      a=>String(a.id)===String(artistId)
+    );
 
     status.textContent = "جاري حفظ بيانات الأغنية...";
 
-    const { error } = await db
-      .from("songs")
-      .insert([{
-        title: title,
-        artist: artist || "BODA MUSIC",
-        audio_url: audioUrl,
-        cover_url: coverUrl
-      }]);
+    const {error} = await db.from("songs").insert([{
+      title:title,
+      artist:selectedArtist ? selectedArtist.name : "BODA MUSIC",
+      artist_id:artistId ? Number(artistId) : null,
+      audio_url:audioUrl,
+      cover_url:coverUrl
+    }]);
 
-    if (error) throw error;
+    if(error) throw error;
 
     status.textContent = "تمت إضافة الأغنية بنجاح 🎵";
 
     document.getElementById("songTitle").value = "";
-    document.getElementById("songArtist").value = "";
+    document.getElementById("songArtistSelect").value = "";
     document.getElementById("audioFile").value = "";
     document.getElementById("coverFile").value = "";
 
-    loadSongs();
+    await loadSongs();
 
-  } catch (error) {
+  }catch(error){
     status.textContent = "حدث خطأ: " + error.message;
   }
 
   btn.disabled = false;
 }
 
-// تحميل قائمة الأغاني
-async function loadSongs() {
+/* تحميل الأغاني */
+async function loadSongs(){
   const list = document.getElementById("songsList");
   list.textContent = "جاري تحميل الأغاني...";
 
-  const { data, error } = await db
-    .from("songs")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const {data,error} = await db.from("songs")
+    .select("*").order("created_at",{ascending:false});
 
-  if (error) {
+  if(error){
     list.textContent = "خطأ في تحميل الأغاني: " + error.message;
     return;
   }
 
-  if (!data || data.length === 0) {
+  if(!data || data.length===0){
     list.textContent = "لا توجد أغاني حتى الآن";
     return;
   }
 
   list.innerHTML = "";
 
-  data.forEach(song => {
+  data.forEach(song=>{
     const item = document.createElement("div");
     item.className = "song";
 
     const img = document.createElement("img");
     img.src = song.cover_url || "";
     img.alt = "غلاف الأغنية";
+    img.onerror = ()=>{img.style.visibility="hidden"};
 
     const info = document.createElement("div");
     info.className = "song-info";
@@ -447,45 +551,37 @@ async function loadSongs() {
     const artist = document.createElement("small");
     artist.textContent = song.artist || "BODA MUSIC";
 
-    info.append(title, artist);
+    info.append(title,artist);
 
     const del = document.createElement("button");
     del.className = "delete";
     del.textContent = "حذف";
-    del.onclick = () => deleteSong(song.id, song.title);
+    del.onclick = ()=>deleteSong(song.id,song.title);
 
-    item.append(img, info, del);
+    item.append(img,info,del);
     list.appendChild(item);
   });
 }
 
-// حذف أغنية من قاعدة البيانات
-async function deleteSong(id, title) {
-  if (!confirm("هل تريد حذف الأغنية: " + title + " ؟")) return;
+async function deleteSong(id,title){
+  if(!confirm("هل تريد حذف الأغنية: " + title + " ؟")) return;
 
-  const { error } = await db
-    .from("songs")
-    .delete()
-    .eq("id", id);
+  const {error} = await db.from("songs").delete().eq("id",id);
 
-  if (error) {
+  if(error){
     alert("تعذر الحذف: " + error.message);
     return;
   }
 
   alert("تم حذف الأغنية من قائمة الموقع");
-  loadSongs();
+  await loadSongs();
 }
 
-// فحص الجلسة عند فتح الصفحة
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    showLogin();
-  }
+db.auth.onAuthStateChange((event)=>{
+  if(event==="SIGNED_OUT") showLogin();
 });
 
 checkAdmin();
 </script>
-
 </body>
 </html>
