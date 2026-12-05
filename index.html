@@ -8,115 +8,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{
---gold:#e9bd62;--gold2:#f8d995;--bg:#080808;
---panel:#141414;--muted:#999;
-}
+:root{--gold:#e9bd62;--gold2:#f8d995;--bg:#080808;--panel:#141414;--muted:#999}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:#fff;
-font-family:'Cairo',sans-serif;padding-bottom:110px
-}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif;padding-bottom:110px}
 button,input{font-family:inherit}
 button{cursor:pointer}
-header{
-padding:22px 6%;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid #242424;
-background:#090909;position:sticky;top:0;z-index:10
-}
+header{padding:22px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;background:#090909;position:sticky;top:0;z-index:10}
 .logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:1px}
 .logo span{color:#fff}
 .header-tag{color:#999;font-size:12px}
-.hero{
-margin:28px auto 35px;width:88%;max-width:1250px;
-min-height:220px;border:1px solid #47381e;border-radius:22px;
-padding:35px;background:linear-gradient(120deg,#21180b,#111 60%,#080808);
-display:flex;align-items:center;justify-content:space-between;gap:20px
-}
+.hero{margin:28px auto 35px;width:88%;max-width:1250px;min-height:220px;border:1px solid #47381e;border-radius:22px;padding:35px;background:linear-gradient(120deg,#21180b,#111 60%,#080808);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .hero h1{font-size:clamp(30px,5vw,54px);margin:0 0 8px;font-weight:900}
 .hero h1 span{color:var(--gold)}
 .hero p{color:#aaa;margin:0}
 .hero-mark{font-size:85px;color:var(--gold);opacity:.8}
 main{width:88%;max-width:1250px;margin:auto}
-.section-head{
-display:flex;justify-content:space-between;align-items:center;
-margin:30px 0 18px;gap:12px
-}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 18px;gap:12px}
 .section-head h2{font-size:22px;margin:0}
 .section-head h2 span{color:var(--gold)}
-.search{
-width:100%;max-width:380px;background:#151515;border:1px solid #333;
-color:#fff;padding:13px 17px;border-radius:12px;outline:none
-}
+.search{width:100%;max-width:380px;background:#151515;border:1px solid #333;color:#fff;padding:13px 17px;border-radius:12px;outline:none}
 .search:focus{border-color:var(--gold)}
-.artists{
-display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
-gap:16px
-}
-.artist{
-background:var(--panel);border:1px solid #252525;border-radius:16px;
-padding:17px 10px;text-align:center;transition:.2s;cursor:pointer
-}
+.artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:16px}
+.artist{background:var(--panel);border:1px solid #252525;border-radius:16px;padding:17px 10px;text-align:center;transition:.2s;cursor:pointer}
 .artist:hover,.artist.active{border-color:var(--gold);transform:translateY(-3px)}
-.artist-photo{
-width:85px;height:85px;border-radius:50%;margin:0 auto 10px;
-display:flex;align-items:center;justify-content:center;
-background:linear-gradient(145deg,#8b682d,#21180b);
-border:2px solid var(--gold);font-size:30px;font-weight:900;color:#fff;
-overflow:hidden
-}
+.artist-photo{width:85px;height:85px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#8b682d,#21180b);border:2px solid var(--gold);font-size:30px;font-weight:900;color:#fff;overflow:hidden}
 .artist-photo img{width:100%;height:100%;object-fit:cover}
 .artist strong{display:block;font-size:14px}
 .artist small{color:#999}
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.filter-btn{
-border:1px solid #333;background:#151515;color:#bbb;
-border-radius:20px;padding:8px 17px
-}
-.filter-btn.active{
-background:var(--gold);color:#111;border-color:var(--gold);font-weight:800
-}
-.songs{
-display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-gap:17px
-}
-.song{
-background:var(--panel);border:1px solid #252525;border-radius:17px;
-padding:13px;transition:.2s;min-width:0
-}
+.filter-btn{border:1px solid #333;background:#151515;color:#bbb;border-radius:20px;padding:8px 17px}
+.filter-btn.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:800}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:17px}
+.song{background:var(--panel);border:1px solid #252525;border-radius:17px;padding:13px;transition:.2s;min-width:0}
 .song:hover{border-color:#8c6b32}
-.cover{
-width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;
-background:linear-gradient(135deg,#30230e,#111)
-}
-.song h3{
-font-size:16px;margin:12px 0 2px;white-space:nowrap;
-overflow:hidden;text-overflow:ellipsis
-}
+.cover{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:linear-gradient(135deg,#30230e,#111)}
+.song h3{font-size:16px;margin:12px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song .artist-name{font-size:13px;color:#aaa}
 .song-actions{display:flex;gap:8px;margin-top:13px}
-.song-actions button,.song-actions a{
-flex:1;text-align:center;text-decoration:none;border:0;border-radius:9px;
-padding:9px 5px;font-size:12px;font-weight:800
-}
+.song-actions button,.song-actions a{flex:1;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:9px 5px;font-size:12px;font-weight:800}
 .play-btn{background:var(--gold);color:#111}
 .download-btn{background:#292929;color:#fff}
 .favorite-btn{background:#292929;color:#f2c66d;max-width:43px}
 .empty{color:#999;text-align:center;padding:35px;grid-column:1/-1}
-.player{
-position:fixed;bottom:0;left:0;right:0;z-index:20;
-background:#111;border-top:1px solid #49391e;padding:12px 5%;
-display:flex;align-items:center;gap:15px
-}
+.player{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#111;border-top:1px solid #49391e;padding:12px 5%;display:flex;align-items:center;gap:15px}
 .player-info{min-width:110px;flex:1}
 .player-info strong{display:block;font-size:13px}
 .player-info small{color:#aaa}
 .player-controls{display:flex;align-items:center;gap:12px}
 .player-controls button{background:none;border:0;color:#fff;font-size:22px}
-.player-controls .main-play{
-background:var(--gold);color:#111;width:42px;height:42px;
-border-radius:50%;font-size:18px
-}
+.player-controls .main-play{background:var(--gold);color:#111;width:42px;height:42px;border-radius:50%;font-size:18px}
 .progress-area{flex:2;display:flex;align-items:center;gap:9px}
 .progress-area input{width:100%;accent-color:var(--gold)}
 #currentTime,#duration{font-size:11px;color:#aaa;min-width:32px}
@@ -200,13 +140,6 @@ const SUPABASE_URL="https://mkixnbfocfvfhoofidnc.supabase.co";
 const SUPABASE_KEY="sb_publishable_mNvykqjXcALCE7JZrWOeDw_aq4OTSqD";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const oldSongs=[
-{id:"old1",title:"Song 1",artist:"BODA MUSIC",audio_url:"static/music/song1.mp3",cover_url:"static/covers/cover1.jpg"},
-{id:"old2",title:"Song 2",artist:"BODA MUSIC",audio_url:"static/music/song2.mp3",cover_url:"static/covers/cover2.jpg"},
-{id:"old3",title:"Song 3",artist:"BODA MUSIC",audio_url:"static/music/song3.mp3",cover_url:"static/covers/cover3.jpg"},
-{id:"old4",title:"Song 4",artist:"BODA MUSIC",audio_url:"static/music/song4.mp3",cover_url:"static/covers/cover4.jpg"}
-];
-
 let songsList=[];
 let visibleSongs=[];
 let artistsList=[];
@@ -223,15 +156,12 @@ return String(value??"").replace(/[&<>"']/g,c=>({
 }
 
 function initials(name){
-return String(name||"?").trim().split(/\s+/).slice(0,2)
-.map(x=>x[0]||"").join("");
+return String(name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("");
 }
 
-/* تحميل الفنانين من جدول artists فقط */
 async function loadArtists(){
 const container=document.getElementById("artists");
-const {data,error}=await db.from("artists")
-.select("id,name,image_url").order("name");
+const {data,error}=await db.from("artists").select("id,name,image_url").order("name");
 
 if(error){
 console.error("Artists:",error.message);
@@ -254,14 +184,14 @@ return;
 
 container.innerHTML=artistsList.map(artist=>{
 const count=songsList.filter(song=>
-String(song.artist_id)===String(artist.id) ||
-(!song.artist_id && song.artist===artist.name)
+String(song.artist_id)===String(artist.id)||
+(!song.artist_id&&song.artist===artist.name)
 ).length;
 
 const active=String(currentArtist)===String(artist.id)?"active":"";
 const photo=artist.image_url
-? `<img src="${escapeHTML(artist.image_url)}" alt="${escapeHTML(artist.name)}">`
-: escapeHTML(initials(artist.name));
+?`<img src="${escapeHTML(artist.image_url)}" alt="${escapeHTML(artist.name)}">`
+:escapeHTML(initials(artist.name));
 
 return `
 <div class="artist ${active}" onclick="selectArtist('${artist.id}')">
@@ -272,7 +202,6 @@ return `
 }).join("");
 }
 
-/* تحميل الأغاني */
 async function loadSongs(){
 const {data,error}=await db.from("songs")
 .select("id,title,artist,artist_id,audio_url,cover_url")
@@ -280,12 +209,11 @@ const {data,error}=await db.from("songs")
 
 if(error){
 console.error("Songs:",error.message);
-songsList=[...oldSongs];
+songsList=[];
 }else{
-const databaseSongs=(data||[]).map(song=>({
+songsList=(data||[]).map(song=>({
 ...song,artist:song.artist||"BODA MUSIC"
 }));
-songsList=[...oldSongs,...databaseSongs];
 }
 
 renderArtists();
@@ -296,10 +224,9 @@ function renderSongs(){
 const search=document.getElementById("searchInput").value.trim().toLowerCase();
 
 visibleSongs=songsList.filter(song=>{
-const matchesArtist=!currentArtist ||
-String(song.artist_id)===String(currentArtist) ||
-(!song.artist_id &&
-song.artist===artistsList.find(a=>String(a.id)===String(currentArtist))?.name);
+const matchesArtist=!currentArtist||
+String(song.artist_id)===String(currentArtist)||
+(!song.artist_id&&song.artist===artistsList.find(a=>String(a.id)===String(currentArtist))?.name);
 
 const matchesFavorite=!favoritesMode||favorites.includes(String(song.id));
 const matchesSearch=!search||
@@ -320,9 +247,7 @@ container.innerHTML=visibleSongs.map((song,index)=>{
 const liked=favorites.includes(String(song.id));
 return `
 <article class="song">
-<img class="cover" src="${escapeHTML(song.cover_url||"")}"
-alt="غلاف ${escapeHTML(song.title)}"
-onerror="this.style.display='none'">
+<img class="cover" src="${escapeHTML(song.cover_url||"")}" alt="غلاف ${escapeHTML(song.title)}" onerror="this.style.display='none'">
 <h3>${escapeHTML(song.title)}</h3>
 <div class="artist-name">${escapeHTML(song.artist)}</div>
 <div class="song-actions">
@@ -338,8 +263,7 @@ function selectArtist(id){
 currentArtist=String(id);
 favoritesMode=false;
 const artist=artistsList.find(a=>String(a.id)===currentArtist);
-document.getElementById("songsHeading").textContent=
-artist?"أغاني "+artist.name:"كل الأغاني";
+document.getElementById("songsHeading").textContent=artist?"أغاني "+artist.name:"كل الأغاني";
 document.getElementById("allBtn").classList.remove("active");
 document.getElementById("favBtn").classList.remove("active");
 renderArtists();
@@ -369,8 +293,7 @@ renderSongs();
 
 function toggleFavorite(id){
 id=String(id);
-favorites=favorites.includes(id)
-?favorites.filter(x=>x!==id):[...favorites,id];
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
 localStorage.setItem("bodaFavorites",JSON.stringify(favorites));
 renderSongs();
 }
@@ -380,9 +303,7 @@ const song=visibleSongs[index];
 if(!song)return;
 currentIndex=songsList.indexOf(song);
 audio.src=song.audio_url;
-audio.play().catch(()=>{
-alert("مش قادر أشغل الأغنية. اتأكد إن رابط الملف صحيح.");
-});
+audio.play().catch(()=>alert("مش قادر أشغل الأغنية. اتأكد إن رابط الملف صحيح."));
 document.getElementById("playerTitle").textContent=song.title;
 document.getElementById("playerArtist").textContent=song.artist;
 }
@@ -419,7 +340,6 @@ document.getElementById("playerArtist").textContent=song.artist;
 async function downloadSong(index,event){
 const song=visibleSongs[index];
 if(!song||!song.audio_url)return;
-
 const button=event.currentTarget;
 const oldText=button.textContent;
 button.textContent="جاري التحميل...";
@@ -457,8 +377,7 @@ return min+":"+sec;
 
 audio.addEventListener("timeupdate",()=>{
 if(audio.duration){
-document.getElementById("progress").value=
-(audio.currentTime/audio.duration)*100;
+document.getElementById("progress").value=(audio.currentTime/audio.duration)*100;
 }
 document.getElementById("currentTime").textContent=formatTime(audio.currentTime);
 });
